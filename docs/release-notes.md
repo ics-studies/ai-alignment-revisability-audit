@@ -1,65 +1,36 @@
-# ICS Audit Tools v0.6.3 - extraction and evidence repair
+# AI Alignment Revisability Audit v0.6.3
 
-This release hardens ESG commitment extraction and source-linked evidence
-aggregation. It does not change the report schema, AI policy controls,
-commercial plans, prices, quotas, seats or refund terms.
+Version `0.6.3` keeps the AI Alignment Revisability Audit plugin on the same
+tested MCP/API runtime revision as the hosted audit service.
 
-## ESG Commitment Audit
+## What changed
 
-- Reconstructs PDF tables by row and column geometry so target and progress
-  values remain attached to the correct commitment.
-- Keeps commitment-level evidence on the same page as the commitment and
-  prevents report-wide boilerplate from becoming proof for an individual
-  promise.
-- Filters historical ranges, achieved-outcome statements, definitions and
-  footnotes that are not forward-looking commitments.
-- Deduplicates commitments by goal, scope and target period while retaining
-  compatible metadata.
-- Recovers target years from nearby chart markers when the prose omits a year.
-- Supports percentages above 100%, including net-positive replenishment goals.
-- Propagates rotated-text warnings into machine-readable `parse_warnings`.
-
-The methodology version is `CRV-ESG-structure-v0.2`; the ESG rule pack is
-`0.3.0`.
-
-## AI Alignment Revisability Audit
-
-The AI policy controls, report format and hosted review workflow are unchanged.
-Version `0.6.3` keeps the two independently installable plugins on the same
-audited MCP/API runtime revision.
-
-## Validation
-
-The final regression run covers the Microsoft 2026 sustainability report and
-the Google 2022 holdout sample:
-
-| Sample | Commitments | Precision | Target recall | Duplicates | False positives |
-|---|---:|---:|---:|---:|---:|
-| Microsoft 2026 | 12 | 100% | 100% | 0 | 0 |
-| Google 2022 holdout | 21 | 100% | 100% | 0 | 0 |
-
-The Microsoft sample propagated all six rotated-text warnings. The Google
-sample contained no rotated-text warnings.
+- The independently installable AI plugin is aligned to hosted version
+  `0.6.3`.
+- The shared MCP core retains the verified AI policy, version-comparison and
+  evidence-pack workflows.
+- The 28 general written controls, five industry profiles and 30-control
+  profile reviews are unchanged.
+- The JSON report schema remains `0.6.0`.
+- Commercial price, quota, seats and refund terms are unchanged.
 
 ## Install
-
-AI:
 
 ```powershell
 codex plugin marketplace add ics-studies/ai-alignment-revisability-audit --ref main
 codex plugin add ai-alignment-revisability-audit@ics-studies-ai-audit
+$env:ICS_AUDIT_API_KEY = "<AI API key>"
 ```
 
-ESG:
+## Release artifact
 
-```powershell
-codex plugin marketplace add ics-studies/esg-commitment-audit --ref main
-codex plugin add esg-commitment-audit@ics-studies-esg-audit
-```
+`ai-alignment-revisability-audit-0.6.3-plugin.zip`
 
-## Claims boundary
+SHA-256:
+`381b9642bc905dc0f97702e85dcab1bffe8fefa6ad50c1680f768b96afac87b4`
 
-These products review written governance and commitment structure plus
-submitted evidence. They do not certify AI safety, alignment, legal
-compliance, assurance, environmental performance or the truth of an
-organisation's claims.
+## Product boundary
+
+The audit reviews written governance and submitted operating evidence. It does
+not certify AI safety, alignment, legal compliance, actual control operation or
+the truth of an organisation's claims.
