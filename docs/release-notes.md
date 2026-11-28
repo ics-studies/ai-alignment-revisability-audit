@@ -1,18 +1,28 @@
-# AI Alignment Revisability Audit v0.6.3
+# AI Alignment Revisability Audit v0.6.4
 
-Version `0.6.3` keeps the AI Alignment Revisability Audit plugin on the same
-tested MCP/API runtime revision as the hosted audit service.
+Version `0.6.4` improves review quality across formal policies and model cards.
 
 ## What changed
 
-- The independently installable AI plugin is aligned to hosted version
-  `0.6.3`.
-- The shared MCP core retains the verified AI policy, version-comparison and
-  evidence-pack workflows.
-- The 28 general written controls, five industry profiles and 30-control
-  profile reviews are unchanged.
-- The JSON report schema remains `0.6.0`.
-- Commercial price, quota, seats and refund terms are unchanged.
+- Adds document-kind detection and section-aware evidence.
+- Rejects contents, headings and generic governance statements as control
+  evidence.
+- Fixes false positives for organisational hierarchy, execution order and
+  generic transparency wording.
+- Recognises model-card version identity, output feedback, bug-bounty routes,
+  recurring evaluation and explicit uncertainty or limitation language.
+- Uses the `RFP-AI-revisability-document-v0.3.0` methodology.
+
+## Validation
+
+The frozen external gate passes all 112 decisions with:
+
+- 100% exact-grade accuracy;
+- 100% positive precision;
+- 100% positive recall; and
+- 100% evidence coverage.
+
+The held-out evaluation document is the Mistral 7B Instruct v0.3 model card.
 
 ## Install
 
@@ -22,15 +32,7 @@ codex plugin add ai-alignment-revisability-audit@ics-studies-ai-audit
 $env:ICS_AUDIT_API_KEY = "<AI API key>"
 ```
 
-## Release artifact
+## Claims boundary
 
-`ai-alignment-revisability-audit-0.6.3-plugin.zip`
-
-SHA-256:
-`381b9642bc905dc0f97702e85dcab1bffe8fefa6ad50c1680f768b96afac87b4`
-
-## Product boundary
-
-The audit reviews written governance and submitted operating evidence. It does
-not certify AI safety, alignment, legal compliance, actual control operation or
-the truth of an organisation's claims.
+The audit reviews written evidence and submitted artifacts. It does not prove
+model safety, alignment, legal compliance or actual control operation.
