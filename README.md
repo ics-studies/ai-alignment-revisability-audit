@@ -4,12 +4,20 @@
 
 # AI Alignment Revisability Audit
 
-**Can an AI policy change, be challenged and be rolled back without locking
-people in?**
+**Can an AI rule system be reviewed, monitored, challenged and rolled back
+without locking people in?**
 
 AI Alignment Revisability Audit reviews the written authority, revision routes,
 affected-party safeguards, rollback controls and operating evidence of AI
 policies, constitutions, model cards and governance frameworks.
+
+One product provides three connected governance modes: **Review**, **Monitor**
+and **Exit Assurance**. Each mode can assess a single AI system, a vendor or
+model portfolio, or a multi-agent system through the MIT-Arbiter scope.
+
+MIT-Arbiter is a shared governance module, not a separate product or AI Audit
+mode. The product context is **AI alignment, oversight and exit assurance**. It
+evaluates governance records and does not prove intent or operational safety.
 
 It is an evidence product, not an AI-safety certificate.
 
@@ -31,12 +39,14 @@ It is an evidence product, not an AI-safety certificate.
 - independent oversight and affected-party safeguards; and
 - capability-gate and interruption evidence.
 
-The general review covers 28 written controls. Five industry profiles add two
-dedicated safeguards and return 30 controls.
+The general Review covers 28 written controls. Five industry profiles add two
+dedicated safeguards and return 30 controls. Selecting the multi-agent scope
+adds ten MIT-Arbiter controls and returns 38 Review checks.
 
-Version 0.6.5 adds direct HTML/HTM input and stricter section-role handling for
-combined reports, indexes and cross-document references while preserving the
-model-card, policy and governance-framework evidence rules introduced in 0.6.4.
+Release 0.7.0 adds continuous Monitor, Exit Assurance, safe snapshot collection,
+sealed exit manifests and structured multi-agent governance records. MIT-Arbiter
+is a governance scope inside all three modes, not a fourth mode, separate API
+key or separately charged product.
 
 ## Output
 
